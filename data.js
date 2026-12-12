@@ -398,6 +398,50 @@ function nextListingId() {
   return all.reduce((max, h) => Math.max(max, h.id), 0) + 1;
 }
 
+// --- Supabase Cloud Sync ---
+let cloudCache = null;
+
+async function fetchCloudListings() {
+  try {
+    if (!window.supabaseClient) return [];
+    const { data, error } = await window.supabaseClient.from('listings').select('*');
+    if (error) throw error;
+    return (data || []).map(r => r.data);
+  } catch (e) {
+    console.warn('Cloud load failed, using local only', e);
+    return [];
+  }
+}
+
+async function getAllListingsAsync() {
+  const local = getAllListings();
+  const cloud = await fetchCloudListings();
+  const merged = [...local];
+  cloud.forEach(c => {
+    const idx = merged.findIndex(m => String(m.id) === String(c.id));
+    if (idx >= 0) merged[idx] = c;
+    else merged.push(c);
+  });
+  return merged;
+}
+
+async function syncListingToCloud(listing) {
+  try {
+    if (!window.supabaseClient) return;
+    await window.supabaseClient.from('listings').upsert({
+      id: String(listing.id),
+      data: listing
+    });
+  } catch (e) { console.warn('Cloud save failed', e); }
+}
+
+async function deleteListingFromCloud(id) {
+  try {
+    if (!window.supabaseClient) return;
+    await window.supabaseClient.from('listings').delete().eq('id', String(id));
+  } catch (e) { console.warn('Cloud delete failed', e); }
+}
+
 
 
 
