@@ -336,7 +336,30 @@
       renderDashboard();
       showToast('Listing deleted.');
     }
-
+async function syncListingToCloud(listing) {
+  try {
+    const client = window.supabaseClient;
+    if (!client) { console.warn('Cloud sync skipped: no supabaseClient'); return; }
+    const { error } = await client.from('listings').upsert({
+      id: listing.id,
+      title: listing.title,
+      location: listing.location,
+      price: listing.price,
+      type: listing.type,
+      category: listing.category,
+      amenities: listing.amenities,
+      images: listing.images,
+      description: listing.description,
+      contact_name: listing.contact?.name || null,
+      contact_phone: listing.contact?.phone || null,
+      contact_email: listing.contact?.email || null,
+      map_query: listing.mapQuery || null,
+      available: listing.available !== false
+    }, { onConflict: 'id' });
+    if (error) console.error('Cloud sync failed:', error);
+    else console.log('Synced to cloud:', listing.id);
+  } catch (e) { console.error('Cloud sync error:', e); }
+}
     function saveListing() {
       const form = document.getElementById('listingForm');
       if (!form.reportValidity()) return;
