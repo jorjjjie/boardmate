@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View boarding house details, amenities, house rules, and contact the landlord on BoardMate.">
+  <title>Listing Details | BoardMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span>Board<span>Mate</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="listings.html" class="active">Browse Listings</a>
+        <a href="favorites.html">Favorites <span class="fav-count" id="favCount">0</span></a>
+        <a href="dashboard.html" class="nav-cta"><i class="fa-solid fa-user-tie"></i> Landlord Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-hero" style="padding-bottom: 20px;">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <a href="listings.html">Listings</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span class="current" id="crumbName">Details</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div id="detailContent">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Inquiry Modal -->
+  <div class="modal-overlay" id="inquiryModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="inquiryTitle">Reserve / Inquire</h2>
+          <p id="inquirySubtitle">Send a message to the landlord.</p>
+        </div>
+        <button class="modal-close" id="closeInquiry" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="inquiryForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inqName">Your full name</label>
+              <input type="text" id="inqName" required placeholder="e.g. Juan Dela Cruz">
+            </div>
+            <div class="form-group">
+              <label for="inqPhone">Your phone number</label>
+              <input type="tel" id="inqPhone" required placeholder="e.g. 0917-000-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inqEmail">Email address (optional)</label>
+            <input type="email" id="inqEmail" placeholder="you@email.com">
+          </div>
+          <div class="form-group">
+            <label for="inqMessage">Message</label>
+            <textarea id="inqMessage" required placeholder="Hi, I'm interested in this boarding house..."></textarea>
+          </div>
+          <p class="form-hint"><i class="fa-solid fa-circle-info"></i> This demo saves your inquiry locally and opens your email app to contact the landlord directly.</p>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancelInquiry">Cancel</button>
+        <button class="btn btn-primary" id="submitInquiry"><i class="fa-solid fa-paper-plane"></i> Send Inquiry</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+            <span>Board<span>Mate</span></span>
+          </a>
+          <p>A student-friendly boarding house finder built for Mati City, Davao Oriental. Find your next home away from home.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="listings.html">Browse Listings</a></li>
+            <li><a href="listings.html?roomType=Bedspace">Bedspace</a></li>
+            <li><a href="listings.html?roomType=Single">Single Rooms</a></li>
+            <li><a href="favorites.html">My Favorites</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Landlords</h4>
+          <ul>
+            <li><a href="dashboard.html">Landlord Dashboard</a></li>
+            <li><a href="dashboard.html#add">Add a Listing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Mati City</h4>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> Mati City, Davao Oriental, Philippines</li>
+            <li><i class="fa-solid fa-graduation-cap"></i> Near DOrSU, Mati Polytechnic College & more</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BoardMate. Made for Mati City students.</span>
+        <span>Prices shown in Philippine Peso (₱).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    let currentListing = null;
+
+    function renderDetail(h) {
+      document.title = h.name + ' | BoardMate';
+      document.getElementById('crumbName').textContent = h.name;
+      const fav = isFavorite(h.id);
+      const amenities = h.amenities.map(a => `
+        <div class="amenity-item">
+          <span class="aicon"><i class="fa-solid ${amenityIcon(a)}"></i></span>
+          <span>${a}</span>
+        </div>`).join('');
+      const rules = (h.rules || []).map(r => `<li><i class="fa-solid fa-circle-check"></i><span>${r}</span></li>`).join('');
+      const near = (h.near || []).map(n => `<span class="pill"><i class="fa-solid fa-graduation-cap"></i> ${n}</span>`).join('');
+      const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(h.mapQuery || h.location)}&output=embed`;
+      const initials = h.landlord.name.split(' ').map(w => w[0]).slice(0,2).join('').toUpperCase();
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-layout">
+          <div class="detail-main">
+            <div class="gallery">
+              <img class="gallery-main" id="galleryMain" src="${h.images[0]}" alt="${h.name}">
+              <div class="gallery-thumbs" id="galleryThumbs">
+                ${h.images.map((img, i) => `<img src="${img}" alt="${h.name} photo ${i+1}" data-index="${i}" class="${i===0?'active':''}">`).join('')}
+              </div>
+            </div>
+
+            <div class="detail-header">
+              <div class="detail-top">
+                <div>
+                  <h1 class="detail-title">${h.name}</h1>
+                  <p class="detail-location"><i class="fa-solid fa-location-dot"></i> ${h.location}</p>
+                </div>
+                <div class="detail-price">
+                  <div class="amount">${formatPeso(h.price)}</div>
+                  <div class="per">per month</div>
+                </div>
+              </div>
+              <div class="detail-pills">
+                <span class="pill"><i class="fa-solid fa-door-open"></i> ${h.roomType}</span>
+                <span class="pill"><i class="fa-solid fa-venus-mars"></i> ${h.gender}</span>
+                <span class="pill available"><i class="fa-solid fa-bed"></i> ${h.slots} slot${h.slots>1?'s':''} available</span>
+                ${near}
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h2>About this place</h2>
+              <p>${h.description}</p>
+            </div>
+
+            <div class="detail-section">
+              <h2>Amenities</h2>
+              <div class="amenities-list">${amenities}</div>
+            </div>
+
+            <div class="detail-section">
+              <h2>House rules</h2>
+              <ul class="rules-list">${rules}</ul>
+            </div>
+
+            <div class="detail-section">
+              <h2>Location</h2>
+              <iframe class="map-embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+                src="${mapSrc}"></iframe>
+              <p class="map-note"><i class="fa-solid fa-map-location-dot"></i> Map shows the approximate area of ${h.location}.</p>
+            </div>
+          </div>
+
+          <aside class="detail-sidebar">
+            <div class="side-card">
+              <h3>Interested in this place?</h3>
+              <p class="side-sub">Contact the landlord to ask questions or reserve a slot.</p>
+              <div class="landlord-info">
+                <div class="landlord-avatar">${initials}</div>
+                <div>
+                  <div class="name">${h.landlord.name}</div>
+                  <div class="role">Property owner / landlord</div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <i class="fa-solid fa-phone"></i>
+                <a href="tel:${h.landlord.phone.replace(/[^+\d]/g,'')}">${h.landlord.phone}</a>
+              </div>
+              <div class="contact-row">
+                <i class="fa-solid fa-envelope"></i>
+                <a href="mailto:${h.landlord.email}">${h.landlord.email}</a>
+              </div>
+              <div class="side-actions">
+                <button class="btn btn-primary btn-block" id="openInquiry"><i class="fa-solid fa-paper-plane"></i> Reserve / Inquire</button>
+                <a class="btn btn-outline btn-block" href="tel:${h.landlord.phone.replace(/[^+\d]/g,'')}"><i class="fa-solid fa-phone"></i> Call landlord</a>
+              </div>
+              <p class="side-note"><i class="fa-solid fa-shield-halved"></i> Always visit the place in person before paying any deposit.</p>
+            </div>
+
+            <div class="side-card">
+              <h3>Save this listing</h3>
+              <p class="side-sub">Keep it in your favorites so you can come back to it later.</p>
+              <div class="save-share">
+                <button class="btn btn-outline" id="detailFavBtn" data-fav-detail="${h.id}">
+                  <i class="${fav ? 'fa-solid' : 'fa-regular'} fa-heart" style="${fav?'color:#e05a5a':''}"></i>
+                  <span>${fav ? 'Saved' : 'Save'}</span>
+                </button>
+                <button class="btn btn-ghost" id="shareBtn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+              </div>
+            </div>
+          </aside>
+        </div>`;
+
+      // Gallery
+      const main = document.getElementById('galleryMain');
+      document.querySelectorAll('#galleryThumbs img').forEach(thumb => {
+        thumb.addEventListener('click', () => {
+          document.querySelectorAll('#galleryThumbs img').forEach(t => t.classList.remove('active'));
+          thumb.classList.add('active');
+          main.src = thumb.src;
+        });
+      });
+
+      // Favorite
+      document.getElementById('detailFavBtn').addEventListener('click', () => {
+        const active = toggleFavorite(h.id);
+        const btn = document.getElementById('detailFavBtn');
+        btn.querySelector('i').className = (active ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+        btn.querySelector('i').style.color = active ? '#e05a5a' : '';
+        btn.querySelector('span').textContent = active ? 'Saved' : 'Save';
+        showToast(active ? 'Saved to favorites' : 'Removed from favorites');
+      });
+
+      // Share
+      document.getElementById('shareBtn').addEventListener('click', async () => {
+        const url = window.location.href;
+        if (navigator.share) {
+          try { await navigator.share({ title: h.name, text: `Check out ${h.name} on BoardMate`, url }); } catch(e) {}
+        } else {
+          await navigator.clipboard.writeText(url);
+          showToast('Link copied to clipboard');
+        }
+      });
+
+      // Inquiry modal
+      document.getElementById('openInquiry').addEventListener('click', openInquiry);
+    }
+
+    function openInquiry() {
+      const modal = document.getElementById('inquiryModal');
+      document.getElementById('inquirySubtitle').textContent = `Send a message to ${currentListing.landlord.name} about ${currentListing.name}.`;
+      document.getElementById('inqMessage').value = `Hi ${currentListing.landlord.name.split(' ')[0]}, I'm interested in the ${currentListing.roomType.toLowerCase()} at ${currentListing.name}. Is it still available?`;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeInquiryModal() {
+      const modal = document.getElementById('inquiryModal');
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const id = getQueryParam('id');
+      const h = getListingById(id);
+      if (!h) {
+        document.getElementById('detailContent').innerHTML = `
+          <div class="empty-state" style="margin:40px 0 72px;">
+            <div class="empty-icon"><i class="fa-solid fa-circle-question"></i></div>
+            <h3>Listing not found</h3>
+            <p>This boarding house may have been removed or the link is incorrect.</p>
+            <a href="listings.html" class="btn btn-primary">Browse all listings</a>
+          </div>`;
+        return;
+      }
+      currentListing = h;
+      renderDetail(h);
+
+      document.getElementById('closeInquiry').addEventListener('click', closeInquiryModal);
+      document.getElementById('cancelInquiry').addEventListener('click', closeInquiryModal);
+      document.getElementById('inquiryModal').addEventListener('click', (e) => {
+        if (e.target.id === 'inquiryModal') closeInquiryModal();
+      });
+
+      document.getElementById('submitInquiry').addEventListener('click', () => {
+        const form = document.getElementById('inquiryForm');
+        if (!form.reportValidity()) return;
+        const name = document.getElementById('inqName').value.trim();
+        const phone = document.getElementById('inqPhone').value.trim();
+        const email = document.getElementById('inqEmail').value.trim();
+        const message = document.getElementById('inqMessage').value.trim();
+
+        // Save locally
+        const inquiries = JSON.parse(localStorage.getItem('boardmate_inquiries') || '[]');
+        inquiries.push({ listingId: h.id, listingName: h.name, name, phone, email, message, date: new Date().toISOString() });
+        localStorage.setItem('boardmate_inquiries', JSON.stringify(inquiries));
+
+        // Open mail client
+        const subject = encodeURIComponent(`BoardMate Inquiry: ${h.name}`);
+        const body = encodeURIComponent(`${message}\n\n---\nFrom: ${name}\nPhone: ${phone}${email ? '\nEmail: ' + email : ''}\nListing: ${h.name} (${h.location})`);
+        window.location.href = `mailto:${h.landlord.email}?subject=${subject}&body=${body}`;
+
+        closeInquiryModal();
+        showToast('Inquiry ready — your email app was opened.');
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
+

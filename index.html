@@ -1,0 +1,404 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="BoardMate helps students find safe, affordable boarding houses in Mati City, Davao Oriental. Search by location, price, and gender."
+    />
+    <title>BoardMate | Find Your Boarding House in Mati City</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-icon"
+            ><i class="fa-solid fa-house-chimney"></i
+          ></span>
+          <span>Board<span>Mate</span></span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="active">Home</a>
+          <a href="listings.html">Browse Listings</a>
+          <a href="favorites.html"
+            >Favorites <span class="fav-count" id="favCount">0</span></a
+          >
+          <a href="dashboard.html" class="nav-cta"
+            ><i class="fa-solid fa-user-tie"></i> Landlord Dashboard</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <i class="fa-solid fa-location-dot"></i> Made for students in Mati
+            City
+          </p>
+          <h1>
+            Find a boarding house that feels like
+            <span class="accent">home.</span>
+          </h1>
+          <p class="lead">
+            BoardMate connects students with safe, affordable, and verified
+            boarding houses across Mati City, Davao Oriental. Search, compare,
+            and move in with confidence.
+          </p>
+
+          <form
+            class="search-bar"
+            id="heroSearch"
+            action="listings.html"
+            method="GET"
+          >
+            <div class="search-field">
+              <label for="searchLocation">Location</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-location-dot"></i>
+                <input
+                  type="text"
+                  id="searchLocation"
+                  name="location"
+                  placeholder="Barangay or area"
+                />
+              </div>
+            </div>
+            <div class="search-field">
+              <label for="searchPrice">Max Price</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-peso-sign"></i>
+                <select id="searchPrice" name="maxPrice">
+                  <option value="">Any price</option>
+                  <option value="1500">Up to ₱1,500</option>
+                  <option value="2000">Up to ₱2,000</option>
+                  <option value="2500">Up to ₱2,500</option>
+                  <option value="3000">Up to ₱3,000</option>
+                  <option value="3500">Up to ₱3,500</option>
+                  <option value="4500">Up to ₱4,500</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-field">
+              <label for="searchGender">Gender</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-venus-mars"></i>
+                <select id="searchGender" name="gender">
+                  <option value="">Any</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Mixed">Mixed</option>
+                </select>
+              </div>
+            </div>
+            <div class="search-submit">
+              <button type="submit" class="btn btn-primary">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+              </button>
+            </div>
+          </form>
+
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <span class="num">18+</span>
+              <span class="label">Listings in Mati</span>
+            </div>
+            <div class="hero-stat">
+              <span class="num">₱1,500</span>
+              <span class="label">Starting monthly rate</span>
+            </div>
+            <div class="hero-stat">
+              <span class="num">100%</span>
+              <span class="label">Free for students</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img
+            class="main-photo"
+            src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80&auto=format&fit=crop"
+            alt="Cozy and bright boarding room interior"
+          />
+          <div class="hero-float-card card-a">
+            <div class="float-icon">
+              <i class="fa-solid fa-shield-heart"></i>
+            </div>
+            <div>
+              <div class="fc-title">Safe & Student-Friendly</div>
+              <div class="fc-sub">Trusted homes near schools</div>
+            </div>
+          </div>
+          <div class="hero-float-card card-b">
+            <div class="float-icon"><i class="fa-solid fa-peso-sign"></i></div>
+            <div>
+              <div class="fc-title">Budget-Friendly</div>
+              <div class="fc-sub">From ₱1,500/month</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust bar -->
+    <div class="trust-bar">
+      <div class="container">
+        <div class="inner">
+          <span class="trust-item"
+            ><i class="fa-solid fa-circle-check"></i> Verified listings</span
+          >
+          <span class="trust-dot"></span>
+          <span class="trust-item"
+            ><i class="fa-solid fa-location-dot"></i> Near DOrSU, Mati
+            Polytechnic College & more</span
+          >
+          <span class="trust-dot"></span>
+          <span class="trust-item"
+            ><i class="fa-solid fa-heart"></i> Save your favorites</span
+          >
+          <span class="trust-dot"></span>
+          <span class="trust-item"
+            ><i class="fa-solid fa-phone"></i> Contact landlords directly</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick categories -->
+    <section class="section categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Quick Search</span>
+          <h2 class="section-title">What are you looking for?</h2>
+          <p class="section-sub">
+            Start with a category that fits your needs and budget.
+          </p>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card" href="listings.html?roomType=Bedspace">
+            <div class="cat-icon"><i class="fa-solid fa-bed"></i></div>
+            <div>
+              <h3>Bedspace</h3>
+              <p>
+                Affordable shared space, perfect for budget-conscious students.
+              </p>
+            </div>
+          </a>
+          <a class="cat-card" href="listings.html?roomType=Double">
+            <div class="cat-icon"><i class="fa-solid fa-user-group"></i></div>
+            <div>
+              <h3>Double Room</h3>
+              <p>Share a room with a friend and split the cost.</p>
+            </div>
+          </a>
+          <a class="cat-card" href="listings.html?roomType=Single">
+            <div class="cat-icon"><i class="fa-solid fa-door-closed"></i></div>
+            <div>
+              <h3>Single Room</h3>
+              <p>Your own private space for focused studying.</p>
+            </div>
+          </a>
+          <a class="cat-card" href="listings.html?maxPrice=2000">
+            <div class="cat-icon"><i class="fa-solid fa-piggy-bank"></i></div>
+            <div>
+              <h3>Under ₱2,000</h3>
+              <p>Great options that won't break the bank.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="section" style="padding-top: 24px">
+      <div class="container">
+        <div class="section-header row">
+          <div>
+            <span class="section-kicker">Featured Listings</span>
+            <h2 class="section-title">Popular boarding houses in Mati</h2>
+            <p class="section-sub">
+              Handpicked plMati Polytechnic College students love — close to
+              schools, safe, and affordable.
+            </p>
+          </div>
+          <a href="listings.html" class="btn btn-outline"
+            >View all listings <i class="fa-solid fa-arrow-right"></i
+          ></a>
+        </div>
+        <div class="listings-grid" id="featuredGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Why BoardMate -->
+    <section class="section why-section">
+      <div class="container">
+        <div
+          class="section-header"
+          style="
+            text-align: center;
+            max-width: 680px;
+            margin-inline: auto;
+            margin-bottom: 42px;
+          "
+        >
+          <span class="section-kicker">Why BoardMate</span>
+          <h2 class="section-title">Finding a place shouldn't be stressful</h2>
+          <p class="section-sub" style="margin-inline: auto">
+            We make it easy for Mati students to discover the right boarding
+            house.
+          </p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon">
+              <i class="fa-solid fa-magnifying-glass-location"></i>
+            </div>
+            <h3>Easy to search</h3>
+            <p>
+              Filter by location, price, gender, room type, and amenities to
+              find exactly what you need in minutes.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3>Student-focused</h3>
+            <p>
+              Listings highlight what matters most to students — proximity to
+              schools, WiFi, safety, and fair prices.
+            </p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-comments"></i></div>
+            <h3>Direct contact</h3>
+            <p>
+              Connect with landlords directly. No middleman, no hidden fees —
+              just honest communication.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-banner">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Are you a landlord in Mati City?</h2>
+            <p>
+              List your boarding house on BoardMate and reach hundreds of
+              students looking for a place to stay. It's free and easy.
+            </p>
+          </div>
+          <a href="dashboard.html" class="btn btn-primary"
+            ><i class="fa-solid fa-plus"></i> List your property</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-icon"
+                ><i class="fa-solid fa-house-chimney"></i
+              ></span>
+              <span>Board<span>Mate</span></span>
+            </a>
+            <p>
+              A student-friendly boarding house finder built for Mati City,
+              Davao Oriental. Find your next home away from home.
+            </p>
+            <div class="footer-socials">
+              <a href="#" aria-label="Facebook"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" aria-label="Messenger"
+                ><i class="fa-brands fa-facebook-messenger"></i
+              ></a>
+              <a href="#" aria-label="Instagram"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="listings.html">Browse Listings</a></li>
+              <li><a href="listings.html?roomType=Bedspace">Bedspace</a></li>
+              <li><a href="listings.html?roomType=Single">Single Rooms</a></li>
+              <li><a href="favorites.html">My Favorites</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Landlords</h4>
+            <ul>
+              <li><a href="dashboard.html">Landlord Dashboard</a></li>
+              <li><a href="dashboard.html#add">Add a Listing</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Mati City</h4>
+            <ul>
+              <li>
+                <i class="fa-solid fa-location-dot"></i> Mati City, Davao
+                Oriental, Philippines
+              </li>
+              <li>
+                <i class="fa-solid fa-graduation-cap"></i> Near DOrSU, Mati
+                Polytechnic College & more
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 BoardMate. Made for Mati City students.</span>
+          <span>Prices shown in Philippine Peso (₱).</span>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      // Render featured listings (pick 4 diverse ones)
+      document.addEventListener("DOMContentLoaded", () => {
+        const all = getAllListings();
+        const featured = [all[0], all[4], all[2], all[7]].filter(Boolean);
+        const grid = document.getElementById("featuredGrid");
+        grid.innerHTML = featured.map(buildListingCard).join("");
+        bindFavoriteButtons(grid);
+      });
+    </script>
+  </body>
+</html>

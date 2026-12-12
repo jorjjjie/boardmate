@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your boarding house listings on BoardMate.">
+  <title>Landlord Dashboard | BoardMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span>Board<span>Mate</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Browse Listings</a>
+        <a href="favorites.html">Favorites <span class="fav-count" id="favCount">0</span></a>
+        <a href="dashboard.html" class="nav-cta active"><i class="fa-solid fa-user-tie"></i> Landlord Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span class="current">Landlord Dashboard</span>
+      </div>
+      <h1>Landlord Dashboard</h1>
+      <p>Add, edit, and manage your boarding house listings in Mati City.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 36px;">
+    <div class="container">
+      <div class="dashboard-bar">
+        <div class="dashboard-stats">
+          <div class="dash-stat">
+            <div class="num" id="statTotal">0</div>
+            <div class="label">Total listings</div>
+          </div>
+          <div class="dash-stat">
+            <div class="num" id="statSlots">0</div>
+            <div class="label">Total available slots</div>
+          </div>
+          <div class="dash-stat">
+            <div class="num" id="statInquiries">0</div>
+            <div class="label">Inquiries received</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="addListingBtn"><i class="fa-solid fa-plus"></i> Add new listing</button>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="listing-table">
+            <thead>
+              <tr>
+                <th>Boarding House</th>
+                <th>Type</th>
+                <th>Gender</th>
+                <th>Price/mo</th>
+                <th>Slots</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="form-hint" style="margin-top:14px;"><i class="fa-solid fa-circle-info"></i> Demo note: listings you add/edit/delete are saved in your browser (localStorage). Sample listings can also be edited for this demo.</p>
+    </div>
+  </section>
+
+  <!-- Add/Edit Modal -->
+  <div class="modal-overlay" id="listingModal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">Add New Listing</h2>
+          <p>Fill in the details of your boarding house.</p>
+        </div>
+        <button class="modal-close" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <form id="listingForm">
+          <input type="hidden" id="listingId">
+          <div class="form-group">
+            <label for="fName">Boarding house name *</label>
+            <input type="text" id="fName" required placeholder="e.g. Casa Verde Boarding House">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fLocation">Location (Barangay, Mati City) *</label>
+              <input type="text" id="fLocation" required placeholder="e.g. Brgy. New Pandan, Mati City">
+            </div>
+            <div class="form-group">
+              <label for="fNear">Near schools/landmarks (comma-separated)</label>
+              <input type="text" id="fNear" placeholder="e.g. DOrSU, City Hall">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fPrice">Monthly price (₱) *</label>
+              <input type="number" id="fPrice" required min="500" max="20000" step="50" placeholder="e.g. 2500">
+            </div>
+            <div class="form-group">
+              <label for="fSlots">Available slots *</label>
+              <input type="number" id="fSlots" required min="0" max="99" placeholder="e.g. 3">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fRoomType">Room type *</label>
+              <select id="fRoomType" required>
+                <option value="Single">Single</option>
+                <option value="Double">Double</option>
+                <option value="Bedspace">Bedspace</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="fGender">Gender *</label>
+              <select id="fGender" required>
+                <option value="Mixed">Mixed</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Amenities</label>
+            <div style="display:flex; flex-wrap:wrap; gap:10px 20px; padding: 6px 0;">
+              <label class="option" style="margin:0"><input type="checkbox" name="fAmenity" value="WiFi"> WiFi</label>
+              <label class="option" style="margin:0"><input type="checkbox" name="fAmenity" value="Water"> Water</label>
+              <label class="option" style="margin:0"><input type="checkbox" name="fAmenity" value="Electricity"> Electricity</label>
+              <label class="option" style="margin:0"><input type="checkbox" name="fAmenity" value="Kitchen"> Kitchen</label>
+              <label class="option" style="margin:0"><input type="checkbox" name="fAmenity" value="CR"> CR</label>
+              <label class="option" style="margin:0"><input type="checkbox" name="fAmenity" value="CCTV"> CCTV</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fDescription">Description *</label>
+            <textarea id="fDescription" required placeholder="Describe your boarding house, what makes it a good place for students..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="fRules">House rules (one per line)</label>
+            <textarea id="fRules" placeholder="No smoking&#10;Curfew at 10:00 PM&#10;Keep common areas clean" style="min-height:100px;"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="fImages">Photo URLs (one per line)</label>
+            <textarea id="fImages" placeholder="https://..." style="min-height:90px;"></textarea>
+            <p class="form-hint">Paste image URLs. Leave blank to use a default photo.</p>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fLandlord">Landlord name *</label>
+              <input type="text" id="fLandlord" required placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label for="fPhone">Contact phone *</label>
+              <input type="tel" id="fPhone" required placeholder="e.g. 0917-000-0000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fEmail">Contact email *</label>
+            <input type="email" id="fEmail" required placeholder="you@email.com">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="cancelModal">Cancel</button>
+        <button class="btn btn-primary" id="saveListing"><i class="fa-solid fa-floppy-disk"></i> Save listing</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+            <span>Board<span>Mate</span></span>
+          </a>
+          <p>A student-friendly boarding house finder built for Mati City, Davao Oriental. Find your next home away from home.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="listings.html">Browse Listings</a></li>
+            <li><a href="listings.html?roomType=Bedspace">Bedspace</a></li>
+            <li><a href="listings.html?roomType=Single">Single Rooms</a></li>
+            <li><a href="favorites.html">My Favorites</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Landlords</h4>
+          <ul>
+            <li><a href="dashboard.html">Landlord Dashboard</a></li>
+            <li><a href="dashboard.html#add">Add a Listing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Mati City</h4>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> Mati City, Davao Oriental, Philippines</li>
+            <li><i class="fa-solid fa-graduation-cap"></i> Near DOrSU, Mati Polytechnic College & more</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BoardMate. Made for Mati City students.</span>
+        <span>Prices shown in Philippine Peso (₱).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const modal = document.getElementById('listingModal');
+
+    function openModal(listing) {
+      document.getElementById('modalTitle').textContent = listing ? 'Edit Listing' : 'Add New Listing';
+      document.getElementById('listingForm').reset();
+      document.getElementById('listingId').value = listing ? listing.id : '';
+      if (listing) {
+        document.getElementById('fName').value = listing.name;
+        document.getElementById('fLocation').value = listing.location;
+        document.getElementById('fNear').value = (listing.near || []).join(', ');
+        document.getElementById('fPrice').value = listing.price;
+        document.getElementById('fSlots').value = listing.slots;
+        document.getElementById('fRoomType').value = listing.roomType;
+        document.getElementById('fGender').value = listing.gender;
+        document.getElementById('fDescription').value = listing.description;
+        document.getElementById('fRules').value = (listing.rules || []).join('\n');
+        document.getElementById('fImages').value = (listing.images || []).join('\n');
+        document.getElementById('fLandlord').value = listing.landlord.name;
+        document.getElementById('fPhone').value = listing.landlord.phone;
+        document.getElementById('fEmail').value = listing.landlord.email;
+        document.querySelectorAll('input[name="fAmenity"]').forEach(cb => {
+          cb.checked = listing.amenities.includes(cb.value);
+        });
+      }
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    function renderDashboard() {
+      const all = getAllListings();
+      document.getElementById('statTotal').textContent = all.length;
+      document.getElementById('statSlots').textContent = all.reduce((s, h) => s + Number(h.slots || 0), 0);
+      const inquiries = JSON.parse(localStorage.getItem('boardmate_inquiries') || '[]');
+      document.getElementById('statInquiries').textContent = inquiries.length;
+
+      const tbody = document.getElementById('dashboardBody');
+      if (all.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:40px; color:#6b7a80;">No listings yet. Click "Add new listing" to get started.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = all.map(h => `
+        <tr>
+          <td>
+            <div class="table-prop">
+              <img src="${h.images[0]}" alt="${h.name}">
+              <div>
+                <div class="name">${h.name}</div>
+                <div class="loc">${h.location}</div>
+              </div>
+            </div>
+          </td>
+          <td>${h.roomType}</td>
+          <td>${h.gender}</td>
+          <td><strong>${formatPeso(h.price)}</strong></td>
+          <td>${h.slots}</td>
+          <td>
+            <div class="table-actions">
+              <a class="icon-btn" href="detail.html?id=${h.id}" title="View"><i class="fa-solid fa-eye"></i></a>
+              <button class="icon-btn" title="Edit" onclick="editListing(${h.id})"><i class="fa-solid fa-pen"></i></button>
+              <button class="icon-btn danger" title="Delete" onclick="deleteListing(${h.id})"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+
+    function editListing(id) {
+      const h = getListingById(id);
+      if (h) openModal(h);
+    }
+
+    function deleteListing(id) {
+      const h = getListingById(id);
+      if (!h) return;
+      if (!confirm(`Delete "${h.name}"? This will remove it from the listings.`)) return;
+
+      // If it's a custom listing, remove from custom. If it's a base listing, mark deleted.
+      const custom = getCustomListings();
+      const customIdx = custom.findIndex(c => c.id === Number(id));
+      if (customIdx >= 0) {
+        custom.splice(customIdx, 1);
+        saveCustomListings(custom);
+      }
+      // Also mark as deleted so base items disappear
+      const deleted = getDeletedIds();
+      if (!deleted.includes(Number(id))) { deleted.push(Number(id)); localStorage.setItem('boardmate_deleted_ids', JSON.stringify(deleted)); }
+      // also remove from favorites
+      const favs = getFavorites().filter(f => f !== Number(id));
+      localStorage.setItem('boardmate_favorites', JSON.stringify(favs));
+      updateFavCount();
+
+      renderDashboard();
+      showToast('Listing deleted.');
+    }
+
+    function saveListing() {
+      const form = document.getElementById('listingForm');
+      if (!form.reportValidity()) return;
+
+      const idVal = document.getElementById('listingId').value;
+      const isEdit = !!idVal;
+      const id = isEdit ? Number(idVal) : nextListingId();
+
+      const amenities = Array.from(document.querySelectorAll('input[name="fAmenity"]:checked')).map(c => c.value);
+      const near = document.getElementById('fNear').value.split(',').map(s => s.trim()).filter(Boolean);
+      const rules = document.getElementById('fRules').value.split('\n').map(s => s.trim()).filter(Boolean);
+      let images = document.getElementById('fImages').value.split('\n').map(s => s.trim()).filter(Boolean);
+      if (images.length === 0) {
+        // keep existing or use default
+        const existing = isEdit ? getListingById(id) : null;
+        images = existing && existing.images && existing.images.length ? existing.images : [
+          'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&q=80&auto=format&fit=crop',
+          'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=1200&q=80&auto=format&fit=crop'
+        ];
+      }
+
+      const listing = {
+        id,
+        name: document.getElementById('fName').value.trim(),
+        location: document.getElementById('fLocation').value.trim(),
+        near,
+        price: Number(document.getElementById('fPrice').value),
+        roomType: document.getElementById('fRoomType').value,
+        gender: document.getElementById('fGender').value,
+        slots: Number(document.getElementById('fSlots').value),
+        amenities: amenities.length ? amenities : ['Water', 'Electricity', 'CR'],
+        description: document.getElementById('fDescription').value.trim(),
+        rules: rules.length ? rules : ['No smoking', 'Keep common areas clean'],
+        landlord: {
+          name: document.getElementById('fLandlord').value.trim(),
+          phone: document.getElementById('fPhone').value.trim(),
+          email: document.getElementById('fEmail').value.trim()
+        },
+        images,
+        mapQuery: document.getElementById('fLocation').value.trim()
+      };
+
+      // Store in custom listings (overrides base by id)
+      const custom = getCustomListings();
+      const idx = custom.findIndex(c => c.id === id);
+      if (idx >= 0) custom[idx] = listing;
+      else custom.push(listing);
+      saveCustomListings(custom);
+
+      // If it was a base item that was "deleted" before (unlikely), un-delete
+      const deleted = getDeletedIds().filter(d => d !== id);
+      localStorage.setItem('boardmate_deleted_ids', JSON.stringify(deleted));
+
+      closeModal();
+      renderDashboard();
+      showToast(isEdit ? 'Listing updated.' : 'Listing added.');
+    }
+
+    // expose for inline onclick
+    window.editListing = editListing;
+    window.deleteListing = deleteListing;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+      document.getElementById('addListingBtn').addEventListener('click', () => openModal(null));
+      document.getElementById('closeModal').addEventListener('click', closeModal);
+      document.getElementById('cancelModal').addEventListener('click', closeModal);
+      document.getElementById('saveListing').addEventListener('click', saveListing);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+      if (window.location.hash === '#add') openModal(null);
+    });
+  </script>
+</body>
+</html>
+

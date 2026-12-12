@@ -1,0 +1,472 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse boarding houses in Mati City. Filter by price, room type, amenities, and distance to schools."
+    />
+    <title>Browse Listings | BoardMate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav-wrap">
+        <a class="brand" href="index.html">
+          <span class="brand-icon"
+            ><i class="fa-solid fa-house-chimney"></i
+          ></span>
+          <span>Board<span>Mate</span></span>
+        </a>
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="listings.html" class="active">Browse Listings</a>
+          <a href="favorites.html"
+            >Favorites <span class="fav-count" id="favCount">0</span></a
+          >
+          <a href="dashboard.html" class="nav-cta"
+            ><i class="fa-solid fa-user-tie"></i> Landlord Dashboard</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span class="current">Browse Listings</span>
+        </div>
+        <h1>Find a boarding house in Mati City</h1>
+        <p>
+          Compare prices, amenities, and locations to find the right fit for
+          you.
+        </p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="listings-layout">
+        <!-- Filters -->
+        <aside class="filters-panel" id="filtersPanel">
+          <div class="filters-header">
+            <h3><i class="fa-solid fa-sliders"></i> Filters</h3>
+            <button class="clear-filters" id="clearFilters">Clear all</button>
+          </div>
+
+          <div class="filter-group">
+            <h4>Search location</h4>
+            <input
+              type="text"
+              id="filterLocation"
+              placeholder="Barangay, area, or name..."
+            />
+          </div>
+
+          <div class="filter-group">
+            <h4>Max price per month</h4>
+            <div class="range-wrap">
+              <input
+                type="range"
+                id="filterPrice"
+                min="1500"
+                max="4500"
+                step="100"
+                value="4500"
+              />
+              <div class="range-labels">
+                <span>₱1,500</span><span>₱4,500</span>
+              </div>
+              <div class="range-value" id="priceValue">Up to ₱4,500</div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Gender</h4>
+            <label class="option"
+              ><input type="radio" name="gender" value="" checked /> Any</label
+            >
+            <label class="option"
+              ><input type="radio" name="gender" value="Male" /> Male
+              only</label
+            >
+            <label class="option"
+              ><input type="radio" name="gender" value="Female" /> Female
+              only</label
+            >
+            <label class="option"
+              ><input type="radio" name="gender" value="Mixed" /> Mixed</label
+            >
+          </div>
+
+          <div class="filter-group">
+            <h4>Room type</h4>
+            <label class="option"
+              ><input type="checkbox" name="roomType" value="Single" /> Single
+              room</label
+            >
+            <label class="option"
+              ><input type="checkbox" name="roomType" value="Double" /> Double
+              room</label
+            >
+            <label class="option"
+              ><input type="checkbox" name="roomType" value="Bedspace" />
+              Bedspace</label
+            >
+          </div>
+
+          <div class="filter-group">
+            <h4>Amenities</h4>
+            <label class="option"
+              ><input type="checkbox" name="amenity" value="WiFi" />
+              <i
+                class="fa-solid fa-wifi"
+                style="color: #7fa99a; width: 16px"
+              ></i>
+              WiFi</label
+            >
+            <label class="option"
+              ><input type="checkbox" name="amenity" value="Water" />
+              <i
+                class="fa-solid fa-faucet-drip"
+                style="color: #7fa99a; width: 16px"
+              ></i>
+              Water</label
+            >
+            <label class="option"
+              ><input type="checkbox" name="amenity" value="Electricity" />
+              <i
+                class="fa-solid fa-bolt"
+                style="color: #7fa99a; width: 16px"
+              ></i>
+              Electricity</label
+            >
+            <label class="option"
+              ><input type="checkbox" name="amenity" value="Kitchen" />
+              <i
+                class="fa-solid fa-utensils"
+                style="color: #7fa99a; width: 16px"
+              ></i>
+              Kitchen</label
+            >
+            <label class="option"
+              ><input type="checkbox" name="amenity" value="CR" />
+              <i
+                class="fa-solid fa-toilet"
+                style="color: #7fa99a; width: 16px"
+              ></i>
+              CR</label
+            >
+            <label class="option"
+              ><input type="checkbox" name="amenity" value="CCTV" />
+              <i
+                class="fa-solid fa-video"
+                style="color: #7fa99a; width: 16px"
+              ></i>
+              CCTV</label
+            >
+          </div>
+
+          <div class="filter-group">
+            <h4>Near school</h4>
+            <select id="filterNear">
+              <option value="">Any school</option>
+              <option value="DOrSU">
+                Davao Oriental State University (DOrSU)
+              </option>
+              <option value="Mati Polytechnic College">
+                Mati Polytechnic College
+              </option>
+              <option value="Mati Doctors College">Mati Doctors College</option>
+              <option value="Mati National Comprehensive High School">
+                Mati National Comprehensive High School
+              </option>
+            </select>
+            <p class="filter-note">
+              Show boarding houses within convenient distance of your school.
+            </p>
+          </div>
+        </aside>
+
+        <!-- Results -->
+        <main class="listings-results">
+          <button
+            class="btn btn-outline mobile-filter-toggle"
+            id="mobileFilterToggle"
+          >
+            <i class="fa-solid fa-sliders"></i> Show filters
+          </button>
+
+          <div class="results-bar">
+            <p class="results-count">
+              <strong id="resultsCount">0</strong> boarding houses found
+            </p>
+            <div class="results-sort">
+              <label for="sortBy">Sort by</label>
+              <select id="sortBy">
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="slots">Most slots available</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="listings-grid" id="listingsGrid">
+            <!-- Rendered by JS -->
+          </div>
+
+          <div class="empty-state" id="emptyState" style="display: none">
+            <div class="empty-icon">
+              <i class="fa-solid fa-house-circle-xmark"></i>
+            </div>
+            <h3>No boarding houses found</h3>
+            <p>
+              Try adjusting your filters or widening your price range to see
+              more options.
+            </p>
+            <button class="btn btn-primary" id="emptyReset">
+              Clear filters
+            </button>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="index.html">
+              <span class="brand-icon"
+                ><i class="fa-solid fa-house-chimney"></i
+              ></span>
+              <span>Board<span>Mate</span></span>
+            </a>
+            <p>
+              A student-friendly boarding house finder built for Mati City,
+              Davao Oriental. Find your next home away from home.
+            </p>
+            <div class="footer-socials">
+              <a href="#" aria-label="Facebook"
+                ><i class="fa-brands fa-facebook-f"></i
+              ></a>
+              <a href="#" aria-label="Messenger"
+                ><i class="fa-brands fa-facebook-messenger"></i
+              ></a>
+              <a href="#" aria-label="Instagram"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+          <div class="footer-col">
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="listings.html">Browse Listings</a></li>
+              <li><a href="listings.html?roomType=Bedspace">Bedspace</a></li>
+              <li><a href="listings.html?roomType=Single">Single Rooms</a></li>
+              <li><a href="favorites.html">My Favorites</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Landlords</h4>
+            <ul>
+              <li><a href="dashboard.html">Landlord Dashboard</a></li>
+              <li><a href="dashboard.html#add">Add a Listing</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Mati City</h4>
+            <ul>
+              <li>
+                <i class="fa-solid fa-location-dot"></i> Mati City, Davao
+                Oriental, Philippines
+              </li>
+              <li>
+                <i class="fa-solid fa-graduation-cap"></i> Near DOrSU, Mati
+                Polytechnic College & more
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 BoardMate. Made for Mati City students.</span>
+          <span>Prices shown in Philippine Peso (₱).</span>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      const grid = document.getElementById("listingsGrid");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCount = document.getElementById("resultsCount");
+      const filterLocation = document.getElementById("filterLocation");
+      const filterPrice = document.getElementById("filterPrice");
+      const priceValue = document.getElementById("priceValue");
+      const filterNear = document.getElementById("filterNear");
+      const sortBy = document.getElementById("sortBy");
+
+      function getCheckedValues(name) {
+        return Array.from(
+          document.querySelectorAll(`input[name="${name}"]:checked`),
+        ).map((i) => i.value);
+      }
+      function getRadioValue(name) {
+        const el = document.querySelector(`input[name="${name}"]:checked`);
+        return el ? el.value : "";
+      }
+
+      function applyFilters() {
+        const q = filterLocation.value.trim().toLowerCase();
+        const maxPrice = Number(filterPrice.value);
+        const gender = getRadioValue("gender");
+        const roomTypes = getCheckedValues("roomType");
+        const amenities = getCheckedValues("amenity");
+        const near = filterNear.value;
+        const sort = sortBy.value;
+
+        let items = getAllListings().filter((h) => {
+          if (q) {
+            const hay = (
+              h.name +
+              " " +
+              h.location +
+              " " +
+              (h.near || []).join(" ")
+            ).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          if (h.price > maxPrice) return false;
+          if (gender && h.gender !== gender) return false;
+          if (roomTypes.length && !roomTypes.includes(h.roomType)) return false;
+          if (
+            amenities.length &&
+            !amenities.every((a) => h.amenities.includes(a))
+          )
+            return false;
+          if (
+            near &&
+            !(h.near || []).some((n) =>
+              n.toLowerCase().includes(near.toLowerCase()),
+            )
+          )
+            return false;
+          return true;
+        });
+
+        if (sort === "price-asc") items.sort((a, b) => a.price - b.price);
+        else if (sort === "price-desc") items.sort((a, b) => b.price - a.price);
+        else if (sort === "slots") items.sort((a, b) => b.slots - a.slots);
+
+        resultsCount.textContent = items.length;
+        if (items.length === 0) {
+          grid.innerHTML = "";
+          emptyState.style.display = "block";
+        } else {
+          emptyState.style.display = "none";
+          grid.innerHTML = items.map(buildListingCard).join("");
+          bindFavoriteButtons(grid);
+        }
+
+        // update range track fill
+        const pct = ((maxPrice - 1500) / (4500 - 1500)) * 100;
+        filterPrice.style.background = `linear-gradient(90deg, var(--green) 0%, var(--green) ${pct}%, #dbe5e1 ${pct}%, #dbe5e1 100%)`;
+      }
+
+      function syncFromURL() {
+        const p = new URLSearchParams(window.location.search);
+        if (p.get("location")) filterLocation.value = p.get("location");
+        if (p.get("maxPrice")) filterPrice.value = p.get("maxPrice");
+        if (p.get("gender")) {
+          const r = document.querySelector(
+            `input[name="gender"][value="${p.get("gender")}"]`,
+          );
+          if (r) r.checked = true;
+        }
+        if (p.get("roomType")) {
+          const types = p.get("roomType").split(",");
+          types.forEach((t) => {
+            const cb = document.querySelector(
+              `input[name="roomType"][value="${t.trim()}"]`,
+            );
+            if (cb) cb.checked = true;
+          });
+        }
+        if (p.get("near")) filterNear.value = p.get("near");
+        priceValue.textContent = "Up to " + formatPeso(filterPrice.value);
+      }
+
+      function clearAll() {
+        filterLocation.value = "";
+        filterPrice.value = 4500;
+        priceValue.textContent = "Up to ₱4,500";
+        document
+          .querySelectorAll('input[name="gender"]')
+          .forEach((r) => (r.checked = r.value === ""));
+        document
+          .querySelectorAll('input[name="roomType"], input[name="amenity"]')
+          .forEach((c) => (c.checked = false));
+        filterNear.value = "";
+        sortBy.value = "recommended";
+        applyFilters();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        syncFromURL();
+        applyFilters();
+
+        filterLocation.addEventListener("input", applyFilters);
+        filterPrice.addEventListener("input", () => {
+          priceValue.textContent = "Up to " + formatPeso(filterPrice.value);
+          applyFilters();
+        });
+        filterNear.addEventListener("change", applyFilters);
+        sortBy.addEventListener("change", applyFilters);
+        document
+          .querySelectorAll(
+            'input[name="gender"], input[name="roomType"], input[name="amenity"]',
+          )
+          .forEach((el) => {
+            el.addEventListener("change", applyFilters);
+          });
+        document
+          .getElementById("clearFilters")
+          .addEventListener("click", clearAll);
+        document
+          .getElementById("emptyReset")
+          .addEventListener("click", clearAll);
+
+        const toggle = document.getElementById("mobileFilterToggle");
+        const panel = document.getElementById("filtersPanel");
+        toggle.addEventListener("click", () => {
+          panel.classList.toggle("open");
+          toggle.innerHTML = panel.classList.contains("open")
+            ? '<i class="fa-solid fa-xmark"></i> Hide filters'
+            : '<i class="fa-solid fa-sliders"></i> Show filters';
+        });
+      });
+    </script>
+  </body>
+</html>

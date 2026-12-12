@@ -1,0 +1,123 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your saved boarding houses on BoardMate.">
+  <title>My Favorites | BoardMate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="favorites">
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+        <span>Board<span>Mate</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Browse Listings</a>
+        <a href="favorites.html" class="active">Favorites <span class="fav-count" id="favCount">0</span></a>
+        <a href="dashboard.html" class="nav-cta"><i class="fa-solid fa-user-tie"></i> Landlord Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span class="current">Favorites</span>
+      </div>
+      <h1>My saved boarding houses</h1>
+      <p>Your shortlisted plMati Polytechnic College in one spot. Compare and pick the one that feels right.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 36px;">
+    <div class="container">
+      <div class="listings-grid" id="favoritesGrid">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="empty-state" id="emptyFavorites" style="display:none;">
+        <div class="empty-icon"><i class="fa-regular fa-heart"></i></div>
+        <h3>No favorites yet</h3>
+        <p>Save boarding houses you like by tapping the heart icon. They'll appear here for easy access.</p>
+        <a href="listings.html" class="btn btn-primary">Browse listings</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+            <span>Board<span>Mate</span></span>
+          </a>
+          <p>A student-friendly boarding house finder built for Mati City, Davao Oriental. Find your next home away from home.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="Messenger"><i class="fa-brands fa-facebook-messenger"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="listings.html">Browse Listings</a></li>
+            <li><a href="listings.html?roomType=Bedspace">Bedspace</a></li>
+            <li><a href="listings.html?roomType=Single">Single Rooms</a></li>
+            <li><a href="favorites.html">My Favorites</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Landlords</h4>
+          <ul>
+            <li><a href="dashboard.html">Landlord Dashboard</a></li>
+            <li><a href="dashboard.html#add">Add a Listing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Mati City</h4>
+          <ul>
+            <li><i class="fa-solid fa-location-dot"></i> Mati City, Davao Oriental, Philippines</li>
+            <li><i class="fa-solid fa-graduation-cap"></i> Near DOrSU, Mati Polytechnic College & more</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BoardMate. Made for Mati City students.</span>
+        <span>Prices shown in Philippine Peso (₱).</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const grid = document.getElementById('favoritesGrid');
+      const empty = document.getElementById('emptyFavorites');
+      const favIds = getFavorites();
+      const items = getAllListings().filter(h => favIds.includes(h.id));
+      if (items.length === 0) {
+        empty.style.display = 'block';
+      } else {
+        grid.innerHTML = items.map(buildListingCard).join('');
+        bindFavoriteButtons(grid);
+      }
+    });
+  </script>
+</body>
+</html>
+
