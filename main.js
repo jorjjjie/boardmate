@@ -3,6 +3,7 @@ const SUPABASE_URL = "https://sfsicedvdftnbnxnkcgxu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_zb9ikKZofzLLfF8RBf0Qmw_jioZwOjN";
 
 const supabaseClient = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const FAVORITES_KEY = "boardmate_favorites";
 
 function getFavorites() {
   return JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
