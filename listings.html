@@ -338,7 +338,7 @@
         return el ? el.value : "";
       }
 
-      function applyFilters() {
+     async function applyFilters() {
         const q = filterLocation.value.trim().toLowerCase();
         const maxPrice = Number(filterPrice.value);
         const gender = getRadioValue("gender");
@@ -347,7 +347,7 @@
         const near = filterNear.value;
         const sort = sortBy.value;
 
-        let items = getAllListings().filter((h) => {
+        let items = (await getAllListingsAsync()).filter((h) => {
           if (q) {
             const hay = (
               h.name +
