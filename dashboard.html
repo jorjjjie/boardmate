@@ -322,6 +322,7 @@
       if (customIdx >= 0) {
         custom.splice(customIdx, 1);
         saveCustomListings(custom);
+        deleteListingFromCloud(id);
       }
       // Also mark as deleted so base items disappear
       const deleted = getDeletedIds();
@@ -384,6 +385,7 @@
       if (idx >= 0) custom[idx] = listing;
       else custom.push(listing);
       saveCustomListings(custom);
+      syncListingToCloud(listing);
 
       // If it was a base item that was "deleted" before (unlikely), un-delete
       const deleted = getDeletedIds().filter(d => d !== id);
